@@ -1,0 +1,32 @@
+This is a list of guidelines to follow when manually testing apiman. Please add/edit/delete anything on this list as necessary.
+
+- Fork a brand new repo.
+- Run the `FullTestSuite` class as an application (see below for more information). In Eclipse, you can use Command + Shift + T and search for 'FullTestSuite'. Click on it and then run it as an application. From the Eclipse Console view/tab, press enter to accept all default values (8 or 9 times).
+
+--
+
+### Additional Information
+
+#### `FullTestSuite`
+
+A full apiman test suite.  Run this against an empty apiman installation as a smoke test.  The suite will do the following:
+
+1. Global configuration
+    - Add policy definitions
+    - Add role definitions
+    - Create a Gateway
+2. Create a Test organization
+3. Add two Plans (Gold, Silver)
+4. Add an "Echo" API
+5. Create a client
+6. Create a contract from the client to the API via the Gold plan
+7. Create a contract from the client to the API via the Silver plan
+8. Publish and Register the API and client
+9. Send requests to the gateway
+
+The following are pre-requisites for this test suite:
+
+1. apiman must be running :)
+2. a valid user must exist with admin privs (role = apiadmin)
+3. no data exists yet in apiman (empty database)
+4. the echo REST API must be running somewhere (can be found in apiman-quickstarts)
