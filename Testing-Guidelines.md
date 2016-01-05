@@ -1,7 +1,25 @@
 This is a list of guidelines to follow when manually testing apiman. Please add/edit/delete anything on this list as necessary.
 
+#### First Steps
 - Fork a brand new repo.
+- Clear database if not empty.
+- Start up apiman.
 - Run the `FullTestSuite` class as an application (see below for more information). In Eclipse, you can use Command + Shift + T and search for 'FullTestSuite'. Click on it and then run it as an application. From the Eclipse Console view/tab, press enter to accept all default values (8 or 9 times).
+
+#### Tests
+- Account
+ - User can register.
+ - User can login.
+ - User can logout.
+- Gateway
+ - User can create new gateway.
+ - User can test new or existing gateway.
+ - User can edit existing gateway.
+ - User can delete existing gateway.
+- User can export data. To test export, run the following from within the apiman-wildfly root dir:
+ - `./bin/standalone.sh -Dapiman.migrate.function=EXPORT -Dapiman.migrate.json.file=/tmp/apiman-export.json -Dapiman.migrate.overwrite=true`
+ - `open /tmp/apiman-export.json`
+- User can import data. To test this, clear the database and start from scratch again, this time importing the data you exported previously.
 
 --
 
@@ -12,9 +30,9 @@ This is a list of guidelines to follow when manually testing apiman. Please add/
 A full apiman test suite.  Run this against an empty apiman installation as a smoke test.  The suite will do the following:
 
 1. Global configuration
-    - Add policy definitions
-    - Add role definitions
-    - Create a Gateway
+ - Add policy definitions
+ - Add role definitions
+ - Create a Gateway
 2. Create a Test organization
 3. Add two Plans (Gold, Silver)
 4. Add an "Echo" API
