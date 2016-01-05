@@ -20,6 +20,14 @@ This is a list of guidelines to follow when manually testing apiman. Please add/
  - `./bin/standalone.sh -Dapiman.migrate.function=EXPORT -Dapiman.migrate.json.file=/tmp/apiman-export.json -Dapiman.migrate.overwrite=true`
  - `open /tmp/apiman-export.json`
 - User can import data. To test this, clear the database and start from scratch again, this time importing the data you exported previously.
+ - Start up wildfly
+ - Add a bunch of APIs, plans, clients etc
+ - Export the data via the UI
+ - Shut down wildfly
+ - Clear storage by rebuilding with: `cd ~/apiman/apiman/tools/server-all && mvn clean install -Pinstall-all-wildfly8`
+ - Update apiman.properties to 'update' instead of 'validate'
+ - Start wildfly again (should have 0 data now)
+ - Import the previously exported file via the UI
 
 --
 
