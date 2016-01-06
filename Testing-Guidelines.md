@@ -11,15 +11,28 @@ This is a list of guidelines to follow when manually testing apiman. Please add/
  - User can register.
  - User can login.
  - User can logout.
+ - User can change password.
+ - User can change first and last name.
+- API
+ - User can create new API.
+ - User can edit existing API.
+ - User can delete existing API.
+ - User can publish existing API.
+ - User can retire existing API.
+- Client
+ - User can create new client.
+ - User can edit existing client.
+ - User can delete existing client.
+ - User can retire existing client.
 - Gateway
  - User can create new gateway.
  - User can test new or existing gateway.
  - User can edit existing gateway.
  - User can delete existing gateway.
-- User can export data. To test export, run the following from within the apiman-wildfly root dir:
+- Import/Export: User can export data. To test export, run the following from within the apiman-wildfly root dir:
  - `./bin/standalone.sh -Dapiman.migrate.function=EXPORT -Dapiman.migrate.json.file=/tmp/apiman-export.json -Dapiman.migrate.overwrite=true`
  - `open /tmp/apiman-export.json`
-- User can import data. To test this, clear the database and start from scratch again, this time importing the data you exported previously.
+- Import/Export: User can import data. To test this, clear the database and start from scratch again, this time importing the data you exported previously.
  - Start up wildfly
  - Add a bunch of APIs, plans, clients etc
  - Export the data via the UI
@@ -28,6 +41,12 @@ This is a list of guidelines to follow when manually testing apiman. Please add/
  - Update apiman.properties to 'update' instead of 'validate'
  - Start wildfly again (should have 0 data now)
  - Import the previously exported file via the UI
+- Plan
+ - User can create new plan.
+ - User can edit existing plan.
+ - User can delete existing plan.
+ - User can publish existing plan.
+ - User can retire existing plan.
 
 --
 
